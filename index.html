@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d4ed8">
+<title>Smart Tailoring Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="auth">
+  <div class="hero">
+    <h2>Every measurement saved. Every delivery on time.</h2>
+    <p>One place for your shop's customers, sizes, due dates and payments.</p>
+    <div class="stitch"></div>
+    <ul>
+      <li>Shirt and pant measurements for each customer</li>
+      <li>Due dates with overdue and reminder alerts</li>
+      <li>Advance, balance and printable receipts</li>
+    </ul>
+    <div class="tape" aria-hidden="true"></div>
+  </div>
+  <div class="pane">
+  <form id="af" class="box" autocomplete="on">
+    <h1>Smart Tailoring</h1>
+    <p class="hint">Measurement and order management for shop admins</p>
+    <div class="tabs"><button type="button" data-m="in" class="on">Sign in</button><button type="button" data-m="up">Create account</button></div>
+    <label class="reg" hidden>Full name<input name="name" autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label class="reg" hidden>Phone number<input name="phone" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="10-digit phone number" autocomplete="tel"></label>
+    <label>Password<input name="pw" type="password" minlength="6" required autocomplete="current-password"></label>
+    <p id="err"></p>
+    <button class="pri" id="go">Sign in</button>
+  </form>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <aside>
+    <h1>Smart Tailoring</h1><small id="who"></small>
+    <nav>
+      <button data-v="dash">Dashboard</button>
+      <button data-v="ord">Orders</button>
+      <button data-v="cus">Customers</button>
+    </nav>
+    <span class="sp"></span>
+    <button class="adm" id="reset">Reload sample data</button>
+    <button id="out">Sign out</button>
+  </aside>
+  <main>
+    <header><h2 id="t"></h2><button class="pri" data-v="new">+ New order</button></header>
+    <div id="v"></div>
+  </main>
+</div>
+<div id="modal" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
